@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Device 002 - Monitoring</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="device-container">
+        <!-- Header -->
+        <header class="device-header">
+            <div class="header-content">
+                <div class="device-header-info">
+                    <div class="device-icon-large">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <div class="device-details">
+                        <h1>IoT Device 002</h1>
+                        <p class="device-subtitle">Workstation Computer</p>
+                        <div class="device-status-badge warning">
+                            <i class="fas fa-circle"></i>
+                            <span>Warning</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-download"></i>
+                        Export Data
+                    </button>
+                    <a href="index.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Device Overview -->
+        <div class="device-overview">
+            <div class="overview-grid">
+                <div class="info-card">
+                    <h3>Device Information</h3>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span class="info-label">Device ID:</span>
+                            <span class="info-value">IOT-2025-002</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Location:</span>
+                            <span class="info-value">Office Floor 2</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">IP Address:</span>
+                            <span class="info-value">192.168.1.101</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Last Update:</span>
+                            <span class="info-value" id="last-update">2 minutes ago</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Uptime:</span>
+                            <span class="info-value">7d 14h 28m</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-summary">
+                    <h3>Current Status</h3>
+                    <div class="big-metrics">
+                        <div class="big-metric">
+                            <div class="metric-icon current">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-value" id="device-current">15.7A</span>
+                                <span class="metric-label">Current Draw</span>
+                            </div>
+                        </div>
+                        <div class="big-metric">
+                            <div class="metric-icon voltage">
+                                <i class="fas fa-flash"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-value" id="device-voltage">218.2V</span>
+                                <span class="metric-label">Input Voltage</span>
+                            </div>
+                        </div>
+                        <div class="big-metric">
+                            <div class="metric-icon temperature">
+                                <i class="fas fa-thermometer-half"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-value" id="device-temp">34°C</span>
+                                <span class="metric-label">Temperature</span>
+                            </div>
+                        </div>
+                        <div class="big-metric">
+                            <div class="metric-icon power">
+                                <i class="fas fa-power-off"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-value" id="device-power">3.42kW</span>
+                                <span class="metric-label">Power Usage</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Charts -->
+        <div class="device-charts">
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h3>Current & Voltage Trends (24h)</h3>
+                    <div class="chart-controls">
+                        <button class="time-range active" data-range="1h">1H</button>
+                        <button class="time-range" data-range="6h">6H</button>
+                        <button class="time-range" data-range="24h">24H</button>
+                        <button class="time-range" data-range="7d">7D</button>
+                    </div>
+                </div>
+                <div class="chart-container-large">
+                    <canvas id="device-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h3>Power Consumption & Temperature</h3>
+                    <div class="chart-controls">
+                        <button class="time-range active" data-range="1h">1H</button>
+                        <button class="time-range" data-range="6h">6H</button>
+                        <button class="time-range" data-range="24h">24H</button>
+                        <button class="time-range" data-range="7d">7D</button>
+                    </div>
+                </div>
+                <div class="chart-container-large">
+                    <canvas id="device-secondary-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Device Logs -->
+        <div class="device-logs">
+            <div class="logs-header">
+                <h3>System Logs</h3>
+                <div class="log-controls">
+                    <button class="btn btn-secondary btn-small">
+                        <i class="fas fa-sync"></i>
+                        Refresh
+                    </button>
+                    <button class="btn btn-secondary btn-small">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+            <div class="logs-container">
+                <div class="log-entry log-warning">
+                    <span class="log-time">15:30:22</span>
+                    <span class="log-level warning">WARN</span>
+                    <span class="log-message">High temperature detected: 34°C - Consider improving ventilation</span>
+                </div>
+                <div class="log-entry log-warning">
+                    <span class="log-time">15:25:45</span>
+                    <span class="log-level warning">WARN</span>
+                    <span class="log-message">Current consumption above normal: 15.7A</span>
+                </div>
+                <div class="log-entry log-info">
+                    <span class="log-time">15:20:18</span>
+                    <span class="log-level info">INFO</span>
+                    <span class="log-message">System performance within acceptable parameters</span>
+                </div>
+                <div class="log-entry log-info">
+                    <span class="log-time">15:15:33</span>
+                    <span class="log-level info">INFO</span>
+                    <span class="log-message">Device responding to ping requests</span>
+                </div>
+                <div class="log-entry log-info">
+                    <span class="log-time">15:10:07</span>
+                    <span class="log-level info">INFO</span>
+                    <span class="log-message">Workstation in active use</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Configuration -->
+        <div class="alerts-section">
+            <div class="section-header">
+                <h3>Alert Configuration</h3>
+                <button class="btn btn-primary btn-small">
+                    <i class="fas fa-plus"></i>
+                    Add Alert
+                </button>
+            </div>
+            <div class="alerts-grid">
+                <div class="alert-card">
+                    <div class="alert-header">
+                        <h4>Temperature Alert</h4>
+                        <span class="alert-status active">Active</span>
+                    </div>
+                    <p>Alert when temperature exceeds 40°C</p>
+                    <div class="alert-actions">
+                        <button class="btn btn-secondary btn-small">Edit</button>
+                        <button class="btn btn-secondary btn-small">Delete</button>
+                    </div>
+                </div>
+                <div class="alert-card">
+                    <div class="alert-header">
+                        <h4>Performance Alert</h4>
+                        <span class="alert-status active">Active</span>
+                    </div>
+                    <p>Alert when current consumption exceeds 18A</p>
+                    <div class="alert-actions">
+                        <button class="btn btn-secondary btn-small">Edit</button>
+                        <button class="btn btn-secondary btn-small">Delete</button>
+                    </div>
+                </div>
+                <div class="alert-card">
+                    <div class="alert-header">
+                        <h4>Voltage Alert</h4>
+                        <span class="alert-status inactive">Inactive</span>
+                    </div>
+                    <p>Alert when voltage fluctuates more than 10%</p>
+                    <div class="alert-actions">
+                        <button class="btn btn-secondary btn-small">Edit</button>
+                        <button class="btn btn-secondary btn-small">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="device.js"></script>
+</body>
+</html>
